@@ -1,20 +1,36 @@
-# GooseChess 1.1
+# GooseChess v1.2.0
 
-GooseChess is a proprietary, standalone **UCI** chess engine for 64-bit Windows with an embedded NNUE evaluation network (`(16×768 → 768)×2 → 1×8` SCReLU). Each release executable is a single self-contained binary with the neural network and all runtime dependencies built in — no external DLLs or network files are required.
+GooseChess is a proprietary, standalone **UCI** chess engine for 64-bit Windows and 64-bit Linux, with an embedded NNUE evaluation network (`(16×768 → 768)×2 → 1×8` SCReLU). Each release executable is a single self-contained binary with the neural network and all runtime dependencies built in — no external DLLs, shared libraries, or network files are required.
 
 ---
 
 ## Choosing a Build
 
-Download the single executable that matches your processor. Using a build with instructions your CPU does not support may crash or produce incorrect results.
+Download the single executable that matches your operating system and processor. Using a build with instructions your CPU does not support may crash or produce incorrect results.
+
+**Windows (x86-64)**
 
 | Executable | Required CPU Features | Recommended For |
 | --- | --- | --- |
-| `Goose-avxvnni.exe` | AVX-VNNI, AVX2, BMI2, POPCNT | Intel 12th Gen+ and newer CPUs with AVX-VNNI (fastest) |
-| `Goose-avx2-bmi2.exe` | AVX2, BMI2, POPCNT | Intel Haswell+ (4th Gen+) and AMD Zen 3+ (recommended default) |
-| `Goose-avx2.exe` | AVX2, BMI1, POPCNT | AMD Zen 1 / Zen 2 (avoids slow hardware PEXT) and non-BMI2 AVX2 CPUs |
-| `Goose-sse42-popcnt.exe` | SSE4.2, POPCNT | Older CPUs without AVX2 (e.g., Intel Nehalem–Ivy Bridge, AMD Bulldozer+) |
-| `Goose-x86-64.exe` | Baseline x86-64 | Universal fallback for any 64-bit x86 CPU |
+| `Goose-win-avx512.exe` | AVX-512F, AVX-512BW, AVX-512VL, AVX-512 VNNI, BMI2, POPCNT | Intel Ice Lake and newer, and AMD Zen 4 and newer, with AVX-512 |
+| `Goose-win-avxvnni.exe` | AVX-VNNI, AVX2, BMI2, POPCNT | Intel 12th Gen+ and newer CPUs with AVX-VNNI (fastest) |
+| `Goose-win-avx2-bmi2.exe` | AVX2, BMI2, POPCNT | Intel Haswell+ (4th Gen+) and AMD Zen 3+ (recommended default) |
+| `Goose-win-avx2.exe` | AVX2, BMI1, POPCNT | AMD Zen 1 / Zen 2 (avoids slow hardware PEXT) and non-BMI2 AVX2 CPUs |
+
+**Linux (x86-64, statically linked)**
+
+| Executable | Required CPU Features | Recommended For |
+| --- | --- | --- |
+| `Goose-linux-avx512` | AVX-512F, AVX-512BW, AVX-512VL, AVX-512 VNNI, BMI2, POPCNT | Same CPUs as `Goose-win-avx512.exe`, running Linux |
+| `Goose-linux-avxvnni` | AVX-VNNI, AVX2, BMI2, POPCNT | Same CPUs as `Goose-win-avxvnni.exe`, running Linux |
+| `Goose-linux-avx2-bmi2` | AVX2, BMI2, POPCNT | Same CPUs as `Goose-win-avx2-bmi2.exe`, running Linux |
+| `Goose-linux-avx2` | AVX2, BMI1, POPCNT | Same CPUs as `Goose-win-avx2.exe`, running Linux |
+
+**Linux (ARM64, statically linked)**
+
+| Executable | Required CPU Features | Recommended For |
+| --- | --- | --- |
+| `Goose-linux-arm64` | 64-bit ARM (AArch64) | 64-bit ARM Linux systems |
 
 ---
 
@@ -23,9 +39,10 @@ Download the single executable that matches your processor. Using a build with i
 ### Using a Chess GUI
 GooseChess implements the **UCI (Universal Chess Interface)** protocol and works with standard chess GUIs and tournament managers (e.g., Arena, BanksiaGUI, Cute Chess, En Croissant, Fritz, Nibbler):
 
-1. Download the executable for your CPU.
-2. Add it as a new **UCI** engine in your GUI.
-3. Configure `Threads` and `Hash` as desired.
+1. Download the executable for your operating system and CPU.
+2. On Linux, make it executable first (`chmod +x Goose-linux-avx2`).
+3. Add it as a new **UCI** engine in your GUI.
+4. Configure `Threads` and `Hash` as desired.
 
 ### Command Line
 You can also run the executable directly from a terminal:
@@ -42,7 +59,9 @@ Useful CLI/UCI commands supported by GooseChess:
 - `bench` — runs a built-in benchmark suite across 8 positions and prints total nodes and NPS.
 - `perft <depth>` / `divide <depth>` — move-generation verification and per-move node counts.
 - `eval` — prints the static NNUE evaluation (centipawns, side to move) for the current position.
+- `nnue <path>` — loads an external NNUE network file.
 - `d` — prints an ASCII diagram of the current board, side to move, castling rights, en passant square, halfmove clock, and Zobrist hash.
+- `datagen [options]` — runs the self-play data generator, which writes `FEN | cp | wdl` training records.
 
 ---
 
@@ -62,8 +81,8 @@ Useful CLI/UCI commands supported by GooseChess:
 
 ## System Requirements
 
-- **OS:** 64-bit Windows (uses built-in Windows `KERNEL32.dll` and Universal C Runtime only).
-- **CPU:** x86-64 processor matching the selected build.
+- **OS:** 64-bit Windows (uses built-in Windows `KERNEL32.dll` and Universal C Runtime only), or 64-bit Linux (no glibc or other shared-library dependencies).
+- **CPU:** x86-64 processor matching the selected build, or a 64-bit ARM (AArch64) processor for `Goose-linux-arm64`.
 
 ---
 

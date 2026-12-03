@@ -1,5 +1,10 @@
-Goose-avx2-bmi2.exe
-Goose-avx2.exe
-Goose-avxvnni.exe
-Goose-sse42-popcnt.exe
-Goose-x86-64.exe
+# Ignore everything
+*
+
+# Allow only release/legal docs
+!LICENSE.txt
+!README.md
+!THIRD_PARTY_NOTICES.txt
+
+# Keep .gitignore tracked (remove this line if you want it local-only)
+!.gitignore
