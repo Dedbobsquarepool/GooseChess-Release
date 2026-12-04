@@ -1,4 +1,4 @@
-# GooseChess v1.2.0
+# GooseChess v1.3.0
 
 GooseChess is a proprietary, standalone **UCI** chess engine for 64-bit Windows and 64-bit Linux, with an embedded NNUE evaluation network (`(16×768 → 768)×2 → 1×8` SCReLU). Each release executable is a single self-contained binary with the neural network and all runtime dependencies built in — no external DLLs, shared libraries, or network files are required.
 
@@ -6,25 +6,19 @@ GooseChess is a proprietary, standalone **UCI** chess engine for 64-bit Windows 
 
 ## Choosing a Build
 
-Download the single executable that matches your operating system and processor. Using a build with instructions your CPU does not support may crash or produce incorrect results.
+Download the executable for your operating system and architecture. The x86-64 build uses AVX2 NNUE evaluation when the CPU supports it and falls back to scalar evaluation otherwise. Linux ARM64 uses a separate executable because it has a different instruction set.
 
 **Windows (x86-64)**
 
-| Executable | Required CPU Features | Recommended For |
+| Executable | CPU support | Recommended For |
 | --- | --- | --- |
-| `Goose-win-avx512.exe` | AVX-512F, AVX-512BW, AVX-512VL, AVX-512 VNNI, BMI2, POPCNT | Intel Ice Lake and newer, and AMD Zen 4 and newer, with AVX-512 |
-| `Goose-win-avxvnni.exe` | AVX-VNNI, AVX2, BMI2, POPCNT | Intel 12th Gen+ and newer CPUs with AVX-VNNI (fastest) |
-| `Goose-win-avx2-bmi2.exe` | AVX2, BMI2, POPCNT | Intel Haswell+ (4th Gen+) and AMD Zen 3+ (recommended default) |
-| `Goose-win-avx2.exe` | AVX2, BMI1, POPCNT | AMD Zen 1 / Zen 2 (avoids slow hardware PEXT) and non-BMI2 AVX2 CPUs |
+| `Goose-win-x64.exe` | Baseline x86-64; AVX2 optional | All supported x86-64 CPUs |
 
 **Linux (x86-64, statically linked)**
 
-| Executable | Required CPU Features | Recommended For |
+| Executable | CPU support | Recommended For |
 | --- | --- | --- |
-| `Goose-linux-avx512` | AVX-512F, AVX-512BW, AVX-512VL, AVX-512 VNNI, BMI2, POPCNT | Same CPUs as `Goose-win-avx512.exe`, running Linux |
-| `Goose-linux-avxvnni` | AVX-VNNI, AVX2, BMI2, POPCNT | Same CPUs as `Goose-win-avxvnni.exe`, running Linux |
-| `Goose-linux-avx2-bmi2` | AVX2, BMI2, POPCNT | Same CPUs as `Goose-win-avx2-bmi2.exe`, running Linux |
-| `Goose-linux-avx2` | AVX2, BMI1, POPCNT | Same CPUs as `Goose-win-avx2.exe`, running Linux |
+| `Goose-linux-x64` | Baseline x86-64; AVX2 optional | All supported x86-64 CPUs |
 
 **Linux (ARM64, statically linked)**
 
@@ -40,7 +34,7 @@ Download the single executable that matches your operating system and processor.
 GooseChess implements the **UCI (Universal Chess Interface)** protocol and works with standard chess GUIs and tournament managers (e.g., Arena, BanksiaGUI, Cute Chess, En Croissant, Fritz, Nibbler):
 
 1. Download the executable for your operating system and CPU.
-2. On Linux, make it executable first (`chmod +x Goose-linux-avx2`).
+2. On Linux, make it executable first (`chmod +x Goose-linux-x64`).
 3. Add it as a new **UCI** engine in your GUI.
 4. Configure `Threads` and `Hash` as desired.
 
