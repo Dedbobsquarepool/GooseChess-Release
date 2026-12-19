@@ -1,11 +1,10 @@
-
 END USER LICENSE AGREEMENT (EULA)
 GooseChess
- 
+
 Copyright (c) 2026 Goose. All rights reserved.
 "GooseChess" and "Goose" are names used by the Licensor to identify the
 Software. No right to use these names is granted except as stated below.
- 
+
 IMPORTANT: READ THIS AGREEMENT CAREFULLY BEFORE DOWNLOADING, INSTALLING,
 OR RUNNING THIS SOFTWARE. BY CLICKING "I AGREE" (OR A SIMILAR BUTTON OR
 CHECKBOX) WHEN DOWNLOADING OR INSTALLING THE SOFTWARE, OR, IF NO SUCH
@@ -13,7 +12,7 @@ OPTION IS PRESENTED, BY INSTALLING, COPYING, OR RUNNING THE SOFTWARE, YOU
 AGREE TO BE BOUND BY THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT DOWNLOAD,
 INSTALL, OR USE THE SOFTWARE. IF YOU ARE ACCEPTING ON BEHALF OF AN
 ORGANIZATION, YOU REPRESENT THAT YOU HAVE AUTHORITY TO BIND IT.
- 
+
 1. DEFINITIONS
 (a) "Licensor" means Goose, contactable at
     goosechess.unexposed134@simplelogin.com.
@@ -22,15 +21,14 @@ ORGANIZATION, YOU REPRESENT THAT YOU HAVE AUTHORITY TO BIND IT.
     for a particular processor or instruction set (each, a "Build"), the
     neural network evaluation weights (the "Network File," embedded in
     the official executable build and supplied as "nnue.bin" when building
-    from source), and all
-    accompanying documentation, including this Agreement and
-    THIRD_PARTY_NOTICES.txt.
+    from source), and all accompanying documentation, including this
+    Agreement and THIRD_PARTY_NOTICES.txt.
 (c) "Network File" includes the neural network weights, biases, and
     layout contained in it, in whatever file name or format they are
     distributed.
 (d) "Output" means game records, move lists, evaluations, analysis lines,
     and other data produced by running the Software.
- 
+
 2. GRANT OF LICENSE
 Subject to your compliance with this Agreement, Licensor grants you a
 limited, non-exclusive, non-transferable, revocable license to download,
@@ -49,7 +47,7 @@ following purposes:
 Each Build is licensed under the same terms. You may run as many Builds
 as you wish, but you are responsible for choosing a Build that matches
 your hardware (see Section 8).
- 
+
 3. RESTRICTIONS
 The Software is proprietary and closed-source. Except as expressly
 permitted in Section 2 or by applicable law that cannot be waived by
@@ -78,22 +76,23 @@ contract, you shall NOT:
 Nothing in this Section limits rights that third-party licenses grant to
 you for third-party components identified in THIRD_PARTY_NOTICES.txt, or
 rights that applicable law gives you and does not allow to be waived.
- 
-4. THIRD-PARTY NETWORK FILES
-The Software lets you load a compatible network file of your choosing
-(for example, through the "EvalFile" option). A network file that is not
-supplied by Licensor is not part of the Software, is not covered by this
-Agreement, and is governed solely by the terms its owner provides.
+
+4. THIRD-PARTY FILES (NETWORK FILES AND TABLEBASES)
+The Software lets you load compatible external files of your choosing
+(for example, an external network file through the "EvalFile" option, or
+Syzygy endgame tablebases through the "SyzygyPath" option). Any file that
+is not supplied by Licensor is not part of the Software, is not covered by
+this Agreement, and is governed solely by the terms its owner provides.
 Licensor gives no warranty about such files and is not responsible for
 them.
- 
+
 5. OUTPUT
 As between you and Licensor, you own the Output you generate. Licensor
 claims no ownership of your games or analysis. This does not grant you
 any right in the Software, the Network File, or the rest of Licensor's
 intellectual property, and Output that reproduces the Network File itself
 is not permitted.
- 
+
 6. INTELLECTUAL PROPERTY
 The Software is licensed, not sold. Licensor and its licensors retain all
 right, title, and interest in and to the Software, including all source
@@ -101,17 +100,18 @@ code, algorithms, search architecture, and the Network File, subject only
 to the rights of third parties in the components identified in
 THIRD_PARTY_NOTICES.txt, which are governed by their own licenses. No
 rights are granted by implication or estoppel. Third-party names
-(including "Stockfish") are used only to describe sources and do not imply
-endorsement by their owners.
- 
+(including "Stockfish", "Syzygy", and "Fathom") are used only to describe
+sources or compatible formats and do not imply endorsement by their owners.
+
 7. FEEDBACK
 If you send Licensor suggestions, bug reports, or other feedback about the
 Software, you grant Licensor a perpetual, worldwide, royalty-free license
 to use it without restriction or obligation to you.
- 
+
 8. SYSTEM REQUIREMENTS; BUILD SELECTION; UPDATES
 (a) Different Builds require different processor features (for example,
-    AVX2, AVX-VNNI, or BMI2/PEXT), and a Build run on an unsupported
+    AVX2, BMI1, BMI2/PEXT, and POPCNT for x86-64 Builds, or 64-bit ARM /
+    AArch64 for Linux ARM64 Builds), and a Build run on an unsupported
     processor may fail, crash, or produce incorrect results. Licensor
     documents the requirements of each Build, and you are responsible for
     selecting a compatible one.
@@ -119,7 +119,7 @@ to use it without restriction or obligation to you.
     has no obligation to do so, to support any particular Build, or to
     provide technical support. Unless an update comes with its own
     agreement, it is governed by this Agreement.
- 
+
 9. DISCLAIMER OF WARRANTIES
 THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF
 ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
@@ -129,7 +129,7 @@ ERROR-FREE, UNINTERRUPTED, COMPATIBLE WITH YOUR HARDWARE, OR THAT ITS
 MOVES, EVALUATIONS, OR ANALYSIS WILL BE CORRECT OR SUITABLE FOR ANY
 PURPOSE. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF CERTAIN
 WARRANTIES, SO PART OF THIS SECTION MAY NOT APPLY TO YOU.
- 
+
 10. LIMITATION OF LIABILITY
 TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL LICENSOR BE
 LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR
@@ -140,7 +140,7 @@ PERMITTED BY LAW, LICENSOR'S TOTAL LIABILITY FOR ALL CLAIMS RELATING TO
 THE SOFTWARE WILL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFTWARE, OR
 US$10 IF YOU PAID NOTHING. NOTHING IN THIS AGREEMENT EXCLUDES OR LIMITS
 LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED BY LAW.
- 
+
 11. TERMINATION
 This license terminates automatically, without notice, if you fail to
 comply with any term of this Agreement. You may also terminate it at any
@@ -148,12 +148,12 @@ time by ceasing all use and destroying all copies of the Software. Upon
 termination, you must immediately cease all use of the Software and
 destroy all copies in your possession. Sections 1, 3, 4 (last sentence),
 5, 6, 7, 9, 10, 11, and 13 through 16 survive termination.
- 
+
 12. EXPORT AND SANCTIONS COMPLIANCE
 You must comply with all export control, sanctions, and trade laws that
 apply to your use of the Software, and you represent that you are not
 barred from receiving it under such laws.
- 
+
 13. GOVERNING LAW AND VENUE
 This Agreement is governed by the laws of the State of Oklahoma, United
 States, without regard to its conflict-of-law principles. The United
@@ -165,7 +165,7 @@ jurisdiction and venue there. Either party may seek injunctive relief in
 any court of competent jurisdiction to protect its intellectual property.
 If you are a consumer entitled by mandatory local law to bring claims in
 your home jurisdiction, nothing here limits that right.
- 
+
 14. GENERAL
 (a) Entire agreement. This Agreement, together with THIRD_PARTY_NOTICES.txt,
     is the entire agreement between you and Licensor about the Software
@@ -190,13 +190,12 @@ your home jurisdiction, nothing here limits that right.
     out in this Agreement.
 (h) Language. The English version of this Agreement controls over any
     translation.
- 
+
 15. THIRD-PARTY BENEFICIARIES
 Except for the rights of third-party licensors as described in Section 6
 and THIRD_PARTY_NOTICES.txt, no third party has any right to enforce this
 Agreement.
- 
+
 16. CONTACT
 Questions about this Agreement, or requests for permission under Sections
 3(a) or 3(b), may be sent to goosechess.unexposed134@simplelogin.com.
- 
